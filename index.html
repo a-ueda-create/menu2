@@ -1,0 +1,565 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{background:#fff9fb}
+.dtog{display:flex;gap:8px;padding:14px 20px 0;justify-content:flex-end}
+.db{background:transparent;border:0.5px solid #e0b0c0;border-radius:6px;padding:6px 14px;font-size:12px;cursor:pointer;color:#a05070}
+.db.on{background:#f4c0d1;color:#72243e;border-color:#d4537e}
+.pframe{margin:10px auto;width:360px;border:1.5px solid #e0b0c0;border-radius:32px;overflow:hidden;background:#fff;outline:4px solid #fbeaf0}
+.pcframe{margin:10px auto;width:100%;max-width:720px;border:0.5px solid #e0b0c0;border-radius:12px;overflow:hidden;background:#fff}
+.nbar{background:#fbeaf0;border-bottom:0.5px solid #f4c0d1;padding:8px 16px;text-align:center}
+.nbar-t{font-size:13px;font-weight:700;color:#72243e}
+.nbar-s{font-size:11px;color:#993556;margin-top:2px}
+.sph{background:#fff;border-bottom:0.5px solid #f4c0d1;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.sph-ic{width:34px;height:34px;border-radius:50%;background:#fbeaf0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sph-ic i{font-size:17px;color:#d4537e}
+.sph-n{font-size:13px;font-weight:700;color:#3a1a28}
+.sph-s{font-size:10px;color:#a05070;margin-top:1px}
+.hero{background:#fbeaf0;padding:20px 16px 16px;text-align:center}
+.hero-tag{display:inline-block;background:#d4537e;color:#fff;font-size:10px;border-radius:4px;padding:3px 10px;margin-bottom:8px}
+.hero-t{font-size:17px;font-weight:700;color:#3a1a28;line-height:1.4;margin-bottom:5px}
+.hero-s{font-size:11px;color:#993556}
+.sec{padding:14px 16px}
+.sec-lb{font-size:11px;color:#a05070;font-weight:700;letter-spacing:.08em;margin-bottom:10px}
+.sdiv{height:0.5px;background:#f4c0d1;margin:0 16px}
+.menu-list{display:flex;flex-direction:column;gap:8px}
+.mi{border:0.5px solid #f4c0d1;border-radius:10px;padding:11px;display:flex;align-items:center;gap:9px;cursor:pointer;background:#fff}
+.mi.on{border-color:#d4537e;background:#fbeaf0}
+.mi-ic{width:32px;height:32px;border-radius:7px;background:#fbeaf0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mi-ic i{font-size:16px;color:#d4537e}
+.mi.on .mi-ic{background:#f4c0d1}
+.mi-n{font-size:13px;font-weight:700;color:#3a1a28}
+.mi-d{font-size:10px;color:#a05070;margin-top:1px}
+.mi-p{font-size:13px;font-weight:700;color:#d4537e;margin-left:auto;white-space:nowrap}
+.mi-ck{width:17px;height:17px;border-radius:50%;border:1.5px solid #e0b0c0;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent}
+.mi.on .mi-ck{background:#d4537e;border-color:#d4537e;color:#fff}
+.staff-row{display:flex;gap:9px;overflow-x:auto;padding-bottom:4px}
+.sc{flex-shrink:0;width:75px;border:0.5px solid #f4c0d1;border-radius:10px;padding:9px 6px;text-align:center;cursor:pointer;background:#fff}
+.sc.on{border-color:#d4537e;background:#fbeaf0}
+.sa{width:36px;height:36px;border-radius:50%;background:#f4c0d1;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#72243e}
+.sn{font-size:11px;font-weight:700;color:#3a1a28}
+.sr2{font-size:9px;color:#a05070;margin-top:1px}
+.cal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-m{font-size:14px;font-weight:700;color:#3a1a28}
+.cal-nav{background:transparent;border:0.5px solid #e0b0c0;border-radius:6px;width:27px;height:27px;cursor:pointer;color:#d4537e;display:flex;align-items:center;justify-content:center;font-size:13px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal-dn{font-size:9px;color:#a05070;padding:4px 0;font-weight:700}
+.cc{font-size:11px;padding:5px 2px;border-radius:6px;cursor:default;user-select:none}
+.cc-av{color:#3a1a28;cursor:pointer}
+.cc-av:hover{background:#fbeaf0}
+.cc-cl{color:#ddb0c0}
+.cc-em{color:transparent}
+.cc-td{color:#d4537e;font-weight:700;cursor:pointer}
+.cc-td:hover{background:#fbeaf0}
+.cc-on{background:#d4537e;color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;margin:0 auto;cursor:pointer}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.slot{border:0.5px solid #e0b0c0;border-radius:8px;padding:7px 4px;text-align:center;cursor:pointer;background:#fff}
+.slot.on{background:#d4537e;border-color:#d4537e}
+.slot.full{background:#f5f5f5;border-color:#e0e0e0;cursor:default}
+.st{font-size:13px;font-weight:700;color:#3a1a28}
+.slot.on .st{color:#fff}
+.slot.full .st{color:#bbb}
+.sl{font-size:9px;color:#a05070;margin-top:1px}
+.slot.on .sl{color:#f4c0d1}
+.slot.full .sl{color:#ccc}
+.sum-box{padding:13px 16px;background:#fbeaf0;font-size:11px;color:#72243e}
+.sum-hd{font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.sum-row{display:flex;justify-content:space-between;margin-bottom:4px}
+.sum-k{color:#993556}
+.sum-v{font-weight:700}
+.cta-area{padding:13px 16px 16px}
+.cta-btn{display:block;width:100%;background:#d4537e;color:#fff;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;text-align:center;cursor:pointer}
+.cta-btn:hover{background:#c04570}
+.cta-note{text-align:center;font-size:10px;color:#a05070;margin-top:7px}
+.conf-screen{padding:20px 16px;text-align:center;background:#fff}
+.conf-ic{width:56px;height:56px;border-radius:50%;background:#fbeaf0;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.conf-ic i{font-size:28px;color:#d4537e}
+.conf-t{font-size:15px;font-weight:700;color:#3a1a28;margin-bottom:6px}
+.conf-s{font-size:12px;color:#993556;line-height:1.6;margin-bottom:16px}
+.conf-card{border:0.5px solid #f4c0d1;border-radius:10px;padding:12px;margin-bottom:14px;text-align:left}
+.conf-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+.conf-row:last-child{margin-bottom:0}
+.conf-k{color:#a05070}
+.conf-v{font-weight:700;color:#3a1a28}
+.back-btn{display:block;width:100%;background:transparent;border:0.5px solid #d4537e;border-radius:12px;padding:11px;font-size:13px;font-weight:700;color:#d4537e;cursor:pointer;text-align:center}
+.pc-topbar{background:#fff;border-bottom:0.5px solid #f4c0d1;padding:11px 28px;display:flex;align-items:center;justify-content:space-between}
+.pc-logo{display:flex;align-items:center;gap:9px}
+.pc-lic{width:32px;height:32px;border-radius:50%;background:#fbeaf0;display:flex;align-items:center;justify-content:center}
+.pc-lic i{font-size:16px;color:#d4537e}
+.pc-ln{font-size:14px;font-weight:700;color:#3a1a28}
+.pc-ls{font-size:10px;color:#a05070}
+.pc-nav{display:flex;gap:18px}
+.pc-nav a{font-size:12px;color:#a05070;text-decoration:none;cursor:pointer}
+.pc-nav a:hover{color:#d4537e}
+.pc-rbtn{background:#d4537e;color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer}
+.pc-nbbar{background:#fbeaf0;border-bottom:0.5px solid #f4c0d1;padding:9px 28px;display:flex;align-items:center;gap:10px}
+.pc-nbt{font-size:13px;font-weight:700;color:#72243e}
+.pc-nbs{font-size:11px;color:#993556}
+.pc-hero{background:#fbeaf0;padding:28px;display:flex;align-items:center;gap:36px}
+.pc-htxt{flex:1}
+.pc-htag{display:inline-block;background:#d4537e;color:#fff;font-size:11px;border-radius:4px;padding:3px 11px;margin-bottom:10px}
+.pc-ht{font-size:22px;font-weight:700;color:#3a1a28;line-height:1.4;margin-bottom:7px}
+.pc-hs{font-size:12px;color:#993556;line-height:1.7}
+.pc-him{width:160px;height:110px;border-radius:12px;background:#f4c0d1;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pc-him i{font-size:40px;color:#d4537e}
+.pc-body{display:grid;grid-template-columns:1fr 280px;gap:0}
+.pc-main{padding:22px 24px;border-right:0.5px solid #f4c0d1}
+.pc-side{padding:22px 18px}
+.pc-step{margin-bottom:22px}
+.pc-slb{font-size:11px;color:#a05070;font-weight:700;letter-spacing:.08em;margin-bottom:11px;display:flex;align-items:center;gap:7px}
+.pc-snum{width:19px;height:19px;border-radius:50%;background:#d4537e;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.pc-mg{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pm{border:0.5px solid #f4c0d1;border-radius:10px;padding:11px;cursor:pointer;background:#fff;display:flex;align-items:flex-start;gap:9px}
+.pm.on{border-color:#d4537e;background:#fbeaf0}
+.pm-ic{width:34px;height:34px;border-radius:7px;background:#fbeaf0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pm-ic i{font-size:17px;color:#d4537e}
+.pm.on .pm-ic{background:#f4c0d1}
+.pm-n{font-size:13px;font-weight:700;color:#3a1a28}
+.pm-d{font-size:10px;color:#a05070;margin-top:2px}
+.pm-p{font-size:13px;font-weight:700;color:#d4537e;margin-top:4px}
+.pm-t{font-size:10px;color:#a05070;margin-top:1px}
+.pc-staff-row{display:flex;gap:9px;flex-wrap:wrap}
+.psc{width:80px;border:0.5px solid #f4c0d1;border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;background:#fff}
+.psc.on{border-color:#d4537e;background:#fbeaf0}
+.psa{width:38px;height:38px;border-radius:50%;background:#f4c0d1;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#72243e}
+.psn{font-size:11px;font-weight:700;color:#3a1a28}
+.psr{font-size:9px;color:#a05070;margin-top:1px}
+.pc-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}
+.pslot{border:0.5px solid #e0b0c0;border-radius:8px;padding:7px 4px;text-align:center;cursor:pointer;background:#fff}
+.pslot.on{background:#d4537e;border-color:#d4537e}
+.pslot.full{background:#f5f5f5;border-color:#e0e0e0;cursor:default}
+.pst{font-size:12px;font-weight:700;color:#3a1a28}
+.pslot.on .pst{color:#fff}
+.pslot.full .pst{color:#bbb}
+.psl{font-size:9px;color:#a05070;margin-top:1px}
+.pslot.on .psl{color:#f4c0d1}
+.pslot.full .psl{color:#ccc}
+.pc-sumbox{background:#fbeaf0;border:0.5px solid #f4c0d1;border-radius:12px;padding:13px;margin-bottom:13px}
+.pc-sr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;font-size:12px}
+.pc-sr:last-child{margin-bottom:0}
+.pc-sk{color:#a05070}
+.pc-sv{color:#3a1a28;font-weight:700;text-align:right}
+.pc-tot{display:flex;justify-content:space-between;border-top:0.5px solid #f4c0d1;padding-top:9px;margin-top:3px}
+.pc-tl{font-size:12px;color:#3a1a28;font-weight:700}
+.pc-tv{font-size:15px;font-weight:700;color:#d4537e}
+.pc-sumt{font-size:13px;font-weight:700;color:#3a1a28;margin-bottom:12px;display:flex;align-items:center;gap:5px}
+.pc-sumt i{font-size:15px;color:#d4537e}
+.pc-cta{display:block;width:100%;background:#d4537e;color:#fff;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:700;text-align:center;cursor:pointer}
+.pc-cta:hover{background:#c04570}
+.pc-line{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;background:#00b900;color:#fff;border:none;border-radius:12px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;margin-top:7px}
+.pc-line:hover{background:#009900}
+.pc-note{text-align:center;font-size:10px;color:#a05070;margin-top:7px}
+.pc-conf{padding:24px 28px;text-align:center}
+.pc-conf-ic{width:60px;height:60px;border-radius:50%;background:#fbeaf0;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.pc-conf-ic i{font-size:30px;color:#d4537e}
+.pc-conf-t{font-size:16px;font-weight:700;color:#3a1a28;margin-bottom:6px}
+.pc-conf-s{font-size:12px;color:#993556;line-height:1.7;margin-bottom:18px}
+.pc-conf-card{border:0.5px solid #f4c0d1;border-radius:10px;padding:14px;margin-bottom:16px;text-align:left;display:inline-block;width:100%;max-width:320px}
+.pc-conf-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+.pc-conf-row:last-child{margin-bottom:0}
+.pc-conf-k{color:#a05070}
+.pc-conf-v{font-weight:700;color:#3a1a28}
+.pc-back{background:transparent;border:0.5px solid #d4537e;border-radius:12px;padding:9px 24px;font-size:13px;font-weight:700;color:#d4537e;cursor:pointer}
+</style>
+
+<div class="root">
+<div class="dtog">
+  <button class="db on" id="btn-sp" id="btn-sp">SP</button>
+  <button class="db" id="btn-pc">PC</button>
+</div>
+
+<div id="sp-view">
+<div class="pframe">
+  <div class="nbar"><div class="nbar-t">予約サイトイメージ</div><div class="nbar-s">貴社予約サイトに遷移できるようになっております</div></div>
+  <div class="sph"><div class="sph-ic"><i class="ti ti-scissors" aria-hidden="true"></i></div><div><div class="sph-n">貴社ロゴ・サロン名が入ります</div><div class="sph-s">24時間 オンライン予約受付中</div></div></div>
+  <div class="hero"><div class="hero-tag">24時間 オンライン予約</div><div class="hero-t">ご予約はかんたん<br>3ステップで完了</div><div class="hero-s">当日予約もOK ・ キャンセル無料</div></div>
+
+  <div id="sp-booking">
+    <div class="sec">
+      <div class="sec-lb">STEP 1　メニューを選ぶ</div>
+      <div class="menu-list" id="sp-menus">
+        <div class="mi on" data-name="カット" data-price="¥5,500" data-time="60分"><div class="mi-ic"><i class="ti ti-cut" aria-hidden="true"></i></div><div style="flex:1"><div class="mi-n">カット</div><div class="mi-d">60分 / シャンプー込み</div></div><div class="mi-p">¥5,500</div><div class="mi-ck">✓</div></div>
+        <div class="mi" data-name="カラー" data-price="¥9,800" data-time="90分"><div class="mi-ic"><i class="ti ti-droplet" aria-hidden="true"></i></div><div style="flex:1"><div class="mi-n">カラー</div><div class="mi-d">90分 / 全体カラー</div></div><div class="mi-p">¥9,800</div><div class="mi-ck"></div></div>
+        <div class="mi" data-name="カット＋カラー" data-price="¥13,800" data-time="120分"><div class="mi-ic"><i class="ti ti-sparkles" aria-hidden="true"></i></div><div style="flex:1"><div class="mi-n">カット＋カラー</div><div class="mi-d">120分 / お得セット</div></div><div class="mi-p">¥13,800</div><div class="mi-ck"></div></div>
+        <div class="mi" data-name="トリートメント" data-price="¥3,500" data-time="30分"><div class="mi-ic"><i class="ti ti-star" aria-hidden="true"></i></div><div style="flex:1"><div class="mi-n">トリートメント</div><div class="mi-d">30分 / ダメージ補修</div></div><div class="mi-p">¥3,500</div><div class="mi-ck"></div></div>
+      </div>
+    </div>
+    <div class="sdiv"></div>
+    <div class="sec">
+      <div class="sec-lb">STEP 2　スタッフを選ぶ</div>
+      <div class="staff-row" id="sp-staff">
+        <div class="sc on" data-name="指名なし"><div class="sa" style="font-size:9px">指名<br>なし</div><div class="sn">おまかせ</div></div>
+        <div class="sc" data-name="田中 花"><div class="sa">田</div><div class="sn">田中 花</div><div class="sr2">スタイリスト</div></div>
+        <div class="sc" data-name="山本 葵"><div class="sa">山</div><div class="sn">山本 葵</div><div class="sr2">チーフ</div></div>
+        <div class="sc" data-name="佐藤 美"><div class="sa">佐</div><div class="sn">佐藤 美</div><div class="sr2">スタイリスト</div></div>
+      </div>
+    </div>
+    <div class="sdiv"></div>
+    <div class="sec">
+      <div class="sec-lb">STEP 3　日時を選ぶ</div>
+      <div class="cal-hd">
+        <button class="cal-nav" id="sp-prev"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+        <div class="cal-m" id="sp-cal-month"></div>
+        <button class="cal-nav" id="sp-next"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="cal-grid" id="sp-cal"></div>
+      <div style="margin-top:12px">
+        <div style="font-size:11px;color:#a05070;font-weight:700;margin-bottom:8px" id="sp-slots-lbl">日付を選んでください</div>
+        <div class="slots" id="sp-slots"></div>
+      </div>
+    </div>
+    <div class="sdiv"></div>
+    <div class="sum-box">
+      <div class="sum-hd"><i class="ti ti-clipboard-check" style="font-size:13px" aria-hidden="true"></i> 予約内容の確認</div>
+      <div class="sum-row"><span class="sum-k">メニュー</span><span class="sum-v" id="sp-s-menu">カット ¥5,500</span></div>
+      <div class="sum-row"><span class="sum-k">スタッフ</span><span class="sum-v" id="sp-s-staff">指名なし</span></div>
+      <div class="sum-row"><span class="sum-k">日時</span><span class="sum-v" id="sp-s-dt">未選択</span></div>
+    </div>
+    <div class="cta-area">
+      <button class="cta-btn" id="sp-reserve-btn">この内容で予約する</button>
+      <div class="cta-note"><i class="ti ti-shield-check" style="font-size:11px;vertical-align:-2px" aria-hidden="true"></i> キャンセルは前日まで無料</div>
+    </div>
+  </div>
+
+  <div style="display:none" id="sp-confirm-screen">
+    <div class="conf-screen">
+      <div class="conf-ic"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+      <div class="conf-t">ご予約を受け付けました！</div>
+      <div class="conf-s" id="sp-conf-s"></div>
+      <div class="conf-card" id="sp-conf-card"></div>
+      <button class="back-btn" id="sp-back-btn"><i class="ti ti-arrow-left" style="font-size:13px;vertical-align:-2px" aria-hidden="true"></i> 別の予約をする</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="pc-view" style="display:none">
+<div class="pcframe">
+  <div class="pc-topbar">
+    <div class="pc-logo"><div class="pc-lic"><i class="ti ti-scissors" aria-hidden="true"></i></div><div><div class="pc-ln">貴社ロゴ・サロン名が入ります</div><div class="pc-ls">24時間 オンライン予約受付中</div></div></div>
+    <div class="pc-nav"><a>サービス</a><a>スタッフ</a><a>アクセス</a><a>よくある質問</a></div>
+    <button class="pc-rbtn">予約する</button>
+  </div>
+  <div class="pc-nbbar"><i class="ti ti-info-circle" style="font-size:17px;color:#d4537e;flex-shrink:0" aria-hidden="true"></i><div><div class="pc-nbt">予約サイトイメージ</div><div class="pc-nbs">貴社予約サイトに遷移できるようになっております</div></div></div>
+  <div class="pc-hero"><div class="pc-htxt"><div class="pc-htag">24時間 オンライン予約</div><div class="pc-ht">髪と肌を、<br>もっと美しく</div><div class="pc-hs">かんたん3ステップでご予約完了<br>当日予約もOK ・ キャンセル前日まで無料</div></div><div class="pc-him"><i class="ti ti-scissors" aria-hidden="true"></i></div></div>
+
+  <div id="pc-booking">
+    <div class="pc-body">
+      <div class="pc-main">
+        <div class="pc-step">
+          <div class="pc-slb"><div class="pc-snum">1</div>メニューを選ぶ</div>
+          <div class="pc-mg" id="pc-menus">
+            <div class="pm on" data-name="カット" data-price="¥5,500" data-time="60分"><div class="pm-ic"><i class="ti ti-cut" aria-hidden="true"></i></div><div><div class="pm-n">カット</div><div class="pm-d">シャンプー込み</div><div class="pm-p">¥5,500</div><div class="pm-t"><i class="ti ti-clock" style="font-size:10px" aria-hidden="true"></i> 60分</div></div></div>
+            <div class="pm" data-name="カラー" data-price="¥9,800" data-time="90分"><div class="pm-ic"><i class="ti ti-droplet" aria-hidden="true"></i></div><div><div class="pm-n">カラー</div><div class="pm-d">全体カラー</div><div class="pm-p">¥9,800</div><div class="pm-t"><i class="ti ti-clock" style="font-size:10px" aria-hidden="true"></i> 90分</div></div></div>
+            <div class="pm" data-name="カット＋カラー" data-price="¥13,800" data-time="120分"><div class="pm-ic"><i class="ti ti-sparkles" aria-hidden="true"></i></div><div><div class="pm-n">カット＋カラー</div><div class="pm-d">お得セット</div><div class="pm-p">¥13,800</div><div class="pm-t"><i class="ti ti-clock" style="font-size:10px" aria-hidden="true"></i> 120分</div></div></div>
+            <div class="pm" data-name="トリートメント" data-price="¥3,500" data-time="30分"><div class="pm-ic"><i class="ti ti-star" aria-hidden="true"></i></div><div><div class="pm-n">トリートメント</div><div class="pm-d">ダメージ補修</div><div class="pm-p">¥3,500</div><div class="pm-t"><i class="ti ti-clock" style="font-size:10px" aria-hidden="true"></i> 30分</div></div></div>
+          </div>
+        </div>
+        <div class="pc-step">
+          <div class="pc-slb"><div class="pc-snum">2</div>スタッフを選ぶ</div>
+          <div class="pc-staff-row" id="pc-staff">
+            <div class="psc on" data-name="指名なし"><div class="psa" style="font-size:9px">指名<br>なし</div><div class="psn">おまかせ</div></div>
+            <div class="psc" data-name="田中 花"><div class="psa">田</div><div class="psn">田中 花</div><div class="psr">スタイリスト</div></div>
+            <div class="psc" data-name="山本 葵"><div class="psa">山</div><div class="psn">山本 葵</div><div class="psr">チーフ</div></div>
+            <div class="psc" data-name="佐藤 美"><div class="psa">佐</div><div class="psn">佐藤 美</div><div class="psr">スタイリスト</div></div>
+            <div class="psc" data-name="林 さくら"><div class="psa">林</div><div class="psn">林 さくら</div><div class="psr">アシスタント</div></div>
+          </div>
+        </div>
+        <div class="pc-step">
+          <div class="pc-slb"><div class="pc-snum">3</div>日時を選ぶ</div>
+          <div class="cal-hd">
+            <button class="cal-nav" id="pc-prev"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+            <div class="cal-m" id="pc-cal-month"></div>
+            <button class="cal-nav" id="pc-next"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+          </div>
+          <div class="cal-grid" id="pc-cal"></div>
+          <div style="margin-top:10px">
+            <div style="font-size:11px;color:#a05070;font-weight:700;margin-bottom:8px" id="pc-slots-lbl">日付を選んでください</div>
+            <div class="pc-slots" id="pc-slots"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-side">
+        <div class="pc-sumt"><i class="ti ti-clipboard-check" aria-hidden="true"></i> 予約内容の確認</div>
+        <div class="pc-sumbox">
+          <div class="pc-sr"><span class="pc-sk">メニュー</span><span class="pc-sv" id="pc-s-menu">カット</span></div>
+          <div class="pc-sr"><span class="pc-sk">スタッフ</span><span class="pc-sv" id="pc-s-staff">指名なし</span></div>
+          <div class="pc-sr"><span class="pc-sk">所要時間</span><span class="pc-sv" id="pc-s-time">約60分</span></div>
+          <div class="pc-sr"><span class="pc-sk">日時</span><span class="pc-sv" id="pc-s-dt">未選択</span></div>
+          <div class="pc-tot"><span class="pc-tl">合計</span><span class="pc-tv" id="pc-s-price">¥5,500</span></div>
+        </div>
+        <button class="pc-cta" id="pc-reserve-btn">この内容で予約する</button>
+        <button class="pc-line"><i class="ti ti-brand-line" aria-hidden="true"></i> LINEで予約する</button>
+        <div class="pc-note"><i class="ti ti-shield-check" style="font-size:11px;vertical-align:-2px" aria-hidden="true"></i> キャンセルは前日まで無料</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:none" id="pc-confirm-screen">
+    <div class="pc-conf">
+      <div class="pc-conf-ic"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+      <div class="pc-conf-t">ご予約を受け付けました！</div>
+      <div class="pc-conf-s" id="pc-conf-s"></div>
+      <div class="pc-conf-card" id="pc-conf-card"></div>
+      <button class="pc-back" id="pc-back-btn"><i class="ti ti-arrow-left" style="font-size:12px;vertical-align:-2px" aria-hidden="true"></i> 別の予約をする</button>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+  var DAY_NAMES = ['日','月','火','水','木','金','土'];
+  var FULL_SLOTS = ['10:00','16:00'];
+  var REMAIN_SLOTS = {'11:00':'残2','15:00':'残1'};
+  var ALL_SLOTS = ['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+  var CLOSED_DOW = [0];
+
+  var spState = {menu:'カット',price:'¥5,500',time:'60分',staff:'指名なし',date:'',slot:'',y:2026,m:6};
+  var pcState = {menu:'カット',price:'¥5,500',time:'60分',staff:'指名なし',date:'',slot:'',y:2026,m:6};
+
+  function fmtDate(y,m,d){
+    return y+'/'+(m<10?'0'+m:String(m))+'/'+(d<10?'0'+d:String(d));
+  }
+  function dateLabelFromStr(ds){
+    var p=ds.split('/');
+    var dow=new Date(+p[0],+p[1]-1,+p[2]).getDay();
+    return p[1]+'月'+p[2]+'日('+DAY_NAMES[dow]+')';
+  }
+  function dateLabelShort(ds){
+    var p=ds.split('/');
+    var dow=new Date(+p[0],+p[1]-1,+p[2]).getDay();
+    return p[1]+'/'+p[2]+'('+DAY_NAMES[dow]+')';
+  }
+
+  function buildCal(calId, labelId, state, onDateClick){
+    var y=state.y, m=state.m;
+    document.getElementById(labelId).textContent=y+'年'+m+'月';
+    var first=new Date(y,m-1,1).getDay();
+    var days=new Date(y,m,0).getDate();
+    var cells=[];
+    for(var i=0;i<first;i++) cells.push({type:'empty'});
+    for(var d=1;d<=days;d++){
+      var ds=fmtDate(y,m,d);
+      var dow=new Date(y,m-1,d).getDay();
+      var isToday=(y===2026&&m===6&&d===18);
+      if(CLOSED_DOW.indexOf(dow)!==-1){
+        cells.push({type:'closed',d:d});
+      } else if(ds===state.date){
+        cells.push({type:'selected',d:d,ds:ds});
+      } else {
+        cells.push({type:'avail',d:d,ds:ds,isToday:isToday});
+      }
+    }
+    var cal=document.getElementById(calId);
+    cal.innerHTML='';
+    DAY_NAMES.forEach(function(n){
+      var el=document.createElement('div');
+      el.className='cal-dn'; el.textContent=n; cal.appendChild(el);
+    });
+    cells.forEach(function(c){
+      var el=document.createElement('div');
+      if(c.type==='empty'){
+        el.className='cc cc-em'; el.textContent='.';
+      } else if(c.type==='closed'){
+        el.className='cc cc-cl'; el.textContent=String(c.d);
+      } else if(c.type==='selected'){
+        el.className='cc cc-on'; el.textContent=String(c.d);
+        el.addEventListener('click',function(){onDateClick(c.ds);});
+      } else {
+        el.className='cc '+(c.isToday?'cc-td':'cc-av');
+        el.textContent=String(c.d);
+        el.addEventListener('click',function(){onDateClick(c.ds);});
+      }
+      cal.appendChild(el);
+    });
+  }
+
+  function buildSlots(slotsId, lblId, state, onSlotClick){
+    var container=document.getElementById(slotsId);
+    container.innerHTML='';
+    ALL_SLOTS.forEach(function(t){
+      var isFull=FULL_SLOTS.indexOf(t)!==-1;
+      var isOn=t===state.slot;
+      var el=document.createElement('div');
+      el.className='slot'+(isFull?' full':(isOn?' on':''));
+      var lbl=isFull?'満席':(REMAIN_SLOTS[t]||'空き有');
+      el.innerHTML='<div class="st">'+t+'</div><div class="sl">'+lbl+'</div>';
+      if(!isFull){
+        el.addEventListener('click',function(){onSlotClick(t);});
+      }
+      container.appendChild(el);
+    });
+  }
+
+  function buildPcSlots(slotsId, lblId, state, onSlotClick){
+    var container=document.getElementById(slotsId);
+    container.innerHTML='';
+    ALL_SLOTS.forEach(function(t){
+      var isFull=FULL_SLOTS.indexOf(t)!==-1;
+      var isOn=t===state.slot;
+      var el=document.createElement('div');
+      el.className='pslot'+(isFull?' full':(isOn?' on':''));
+      var lbl=isFull?'満席':(REMAIN_SLOTS[t]||'空き有');
+      el.innerHTML='<div class="pst">'+t+'</div><div class="psl">'+lbl+'</div>';
+      if(!isFull){
+        el.addEventListener('click',function(){onSlotClick(t);});
+      }
+      container.appendChild(el);
+    });
+  }
+
+  function spOnDateClick(ds){
+    spState.date=ds; spState.slot='';
+    document.getElementById('sp-slots-lbl').textContent=dateLabelFromStr(ds)+' の空き時間';
+    document.getElementById('sp-s-dt').textContent='未選択';
+    buildCal('sp-cal','sp-cal-month',spState,spOnDateClick);
+    buildSlots('sp-slots','sp-slots-lbl',spState,spOnSlotClick);
+  }
+  function spOnSlotClick(t){
+    spState.slot=t;
+    buildSlots('sp-slots','sp-slots-lbl',spState,spOnSlotClick);
+    document.getElementById('sp-s-dt').textContent=dateLabelShort(spState.date)+' '+t+'〜';
+  }
+  function pcOnDateClick(ds){
+    pcState.date=ds; pcState.slot='';
+    document.getElementById('pc-slots-lbl').textContent=dateLabelFromStr(ds)+' の空き時間';
+    document.getElementById('pc-s-dt').textContent='未選択';
+    buildCal('pc-cal','pc-cal-month',pcState,pcOnDateClick);
+    buildPcSlots('pc-slots','pc-slots-lbl',pcState,pcOnSlotClick);
+  }
+  function pcOnSlotClick(t){
+    pcState.slot=t;
+    buildPcSlots('pc-slots','pc-slots-lbl',pcState,pcOnSlotClick);
+    document.getElementById('pc-s-dt').textContent=dateLabelFromStr(pcState.date)+'\n'+t+'〜';
+  }
+
+  document.getElementById('sp-prev').addEventListener('click',function(){
+    spState.m--; if(spState.m<1){spState.m=12;spState.y--;}
+    spState.date=''; spState.slot='';
+    document.getElementById('sp-s-dt').textContent='未選択';
+    document.getElementById('sp-slots-lbl').textContent='日付を選んでください';
+    document.getElementById('sp-slots').innerHTML='';
+    buildCal('sp-cal','sp-cal-month',spState,spOnDateClick);
+  });
+  document.getElementById('sp-next').addEventListener('click',function(){
+    spState.m++; if(spState.m>12){spState.m=1;spState.y++;}
+    spState.date=''; spState.slot='';
+    document.getElementById('sp-s-dt').textContent='未選択';
+    document.getElementById('sp-slots-lbl').textContent='日付を選んでください';
+    document.getElementById('sp-slots').innerHTML='';
+    buildCal('sp-cal','sp-cal-month',spState,spOnDateClick);
+  });
+  document.getElementById('pc-prev').addEventListener('click',function(){
+    pcState.m--; if(pcState.m<1){pcState.m=12;pcState.y--;}
+    pcState.date=''; pcState.slot='';
+    document.getElementById('pc-s-dt').textContent='未選択';
+    document.getElementById('pc-slots-lbl').textContent='日付を選んでください';
+    document.getElementById('pc-slots').innerHTML='';
+    buildCal('pc-cal','pc-cal-month',pcState,pcOnDateClick);
+  });
+  document.getElementById('pc-next').addEventListener('click',function(){
+    pcState.m++; if(pcState.m>12){pcState.m=1;pcState.y++;}
+    pcState.date=''; pcState.slot='';
+    document.getElementById('pc-s-dt').textContent='未選択';
+    document.getElementById('pc-slots-lbl').textContent='日付を選んでください';
+    document.getElementById('pc-slots').innerHTML='';
+    buildCal('pc-cal','pc-cal-month',pcState,pcOnDateClick);
+  });
+
+  document.getElementById('sp-menus').addEventListener('click',function(e){
+    var mi=e.target.closest('.mi');
+    if(!mi) return;
+    document.querySelectorAll('#sp-menus .mi').forEach(function(el){
+      el.classList.remove('on');
+      el.querySelector('.mi-ck').textContent='';
+    });
+    mi.classList.add('on');
+    mi.querySelector('.mi-ck').textContent='✓';
+    spState.menu=mi.dataset.name;
+    spState.price=mi.dataset.price;
+    spState.time=mi.dataset.time;
+    document.getElementById('sp-s-menu').textContent=spState.menu+' '+spState.price;
+  });
+  document.getElementById('sp-staff').addEventListener('click',function(e){
+    var sc=e.target.closest('.sc');
+    if(!sc) return;
+    document.querySelectorAll('#sp-staff .sc').forEach(function(el){el.classList.remove('on');});
+    sc.classList.add('on');
+    spState.staff=sc.dataset.name;
+    document.getElementById('sp-s-staff').textContent=spState.staff;
+  });
+
+  document.getElementById('pc-menus').addEventListener('click',function(e){
+    var pm=e.target.closest('.pm');
+    if(!pm) return;
+    document.querySelectorAll('#pc-menus .pm').forEach(function(el){el.classList.remove('on');});
+    pm.classList.add('on');
+    pcState.menu=pm.dataset.name;
+    pcState.price=pm.dataset.price;
+    pcState.time=pm.dataset.time;
+    document.getElementById('pc-s-menu').textContent=pcState.menu;
+    document.getElementById('pc-s-time').textContent='約'+pcState.time;
+    document.getElementById('pc-s-price').textContent=pcState.price;
+  });
+  document.getElementById('pc-staff').addEventListener('click',function(e){
+    var psc=e.target.closest('.psc');
+    if(!psc) return;
+    document.querySelectorAll('#pc-staff .psc').forEach(function(el){el.classList.remove('on');});
+    psc.classList.add('on');
+    pcState.staff=psc.dataset.name;
+    document.getElementById('pc-s-staff').textContent=pcState.staff;
+  });
+
+  document.getElementById('sp-reserve-btn').addEventListener('click',function(){
+    if(!spState.date||!spState.slot){alert('日時を選択してください');return;}
+    var dtStr=dateLabelFromStr(spState.date)+' '+spState.slot+'〜';
+    document.getElementById('sp-conf-s').textContent=dtStr+' のご予約を確定しました。';
+    document.getElementById('sp-conf-card').innerHTML=
+      '<div class="conf-row"><span class="conf-k">メニュー</span><span class="conf-v">'+spState.menu+'</span></div>'+
+      '<div class="conf-row"><span class="conf-k">スタッフ</span><span class="conf-v">'+spState.staff+'</span></div>'+
+      '<div class="conf-row"><span class="conf-k">日時</span><span class="conf-v">'+dtStr+'</span></div>'+
+      '<div class="conf-row"><span class="conf-k">料金</span><span class="conf-v">'+spState.price+'</span></div>';
+    document.getElementById('sp-booking').style.display='none';
+    document.getElementById('sp-confirm-screen').style.display='block';
+  });
+  document.getElementById('sp-back-btn').addEventListener('click',function(){
+    document.getElementById('sp-booking').style.display='block';
+    document.getElementById('sp-confirm-screen').style.display='none';
+  });
+
+  document.getElementById('pc-reserve-btn').addEventListener('click',function(){
+    if(!pcState.date||!pcState.slot){alert('日時を選択してください');return;}
+    var dtStr=dateLabelFromStr(pcState.date)+' '+pcState.slot+'〜';
+    document.getElementById('pc-conf-s').textContent=dtStr+' のご予約を確定しました。';
+    document.getElementById('pc-conf-card').innerHTML=
+      '<div class="pc-conf-row"><span class="pc-conf-k">メニュー</span><span class="pc-conf-v">'+pcState.menu+'</span></div>'+
+      '<div class="pc-conf-row"><span class="pc-conf-k">スタッフ</span><span class="pc-conf-v">'+pcState.staff+'</span></div>'+
+      '<div class="pc-conf-row"><span class="pc-conf-k">日時</span><span class="pc-conf-v">'+dtStr+'</span></div>'+
+      '<div class="pc-conf-row"><span class="pc-conf-k">料金</span><span class="pc-conf-v">'+pcState.price+'</span></div>';
+    document.getElementById('pc-booking').style.display='none';
+    document.getElementById('pc-confirm-screen').style.display='block';
+  });
+  document.getElementById('pc-back-btn').addEventListener('click',function(){
+    document.getElementById('pc-booking').style.display='block';
+    document.getElementById('pc-confirm-screen').style.display='none';
+  });
+
+  document.getElementById('btn-sp').addEventListener('click',function(){
+    document.getElementById('sp-view').style.display='block';
+    document.getElementById('pc-view').style.display='none';
+    document.getElementById('btn-sp').className='db on';
+    document.getElementById('btn-pc').className='db';
+  });
+  document.getElementById('btn-pc').addEventListener('click',function(){
+    document.getElementById('sp-view').style.display='none';
+    document.getElementById('pc-view').style.display='block';
+    document.getElementById('btn-sp').className='db';
+    document.getElementById('btn-pc').className='db on';
+  });
+
+  buildCal('sp-cal','sp-cal-month',spState,spOnDateClick);
+  buildCal('pc-cal','pc-cal-month',pcState,pcOnDateClick);
+})();
+</script>
